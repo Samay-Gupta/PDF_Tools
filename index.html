@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PDF Lock</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Add or remove a PDF password, entirely on your device.">
+  <meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121615" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PDF Lock">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>PDF Lock</h1>
+      <p>Add or remove a PDF password. Files stay on this device.</p>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div id="pick-view">
+        <label class="picker" id="drop">
+          <input type="file" id="file" accept="application/pdf,.pdf">
+          <span class="button">Choose a PDF</span>
+          <span class="hint">or drag one here from Files</span>
+        </label>
+      </div>
+
+      <form id="job-view" hidden novalidate>
+        <div class="file">
+          <div>
+            <strong class="name" id="file-name"></strong>
+            <span class="hint" id="file-state"></span>
+          </div>
+          <button type="button" class="link" id="change">Change</button>
+        </div>
+
+        <div id="password-fields">
+          <label for="password" id="password-label">Password</label>
+          <input id="password" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <div id="confirm-field">
+            <label for="confirm">Repeat password</label>
+            <input id="confirm" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+          <label class="check"><input type="checkbox" id="show"> Show password</label>
+          <p class="hint" id="protect-note">Keep this password safe. Without it, the protected copy can't be opened.</p>
+        </div>
+
+        <button class="button" id="submit"></button>
+      </form>
+
+      <div id="busy-view" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="busy-text"></p>
+      </div>
+
+      <div id="done-view" hidden>
+        <h2 id="done-title"></h2>
+        <p class="name" id="done-name"></p>
+        <p class="error" id="repaired" hidden>The original PDF is damaged and was repaired as far as possible. Check that nothing is missing from the copy.</p>
+        <p class="hint">Your original file has not been changed.</p>
+        <button type="button" class="button" id="save">Save or share</button>
+        <button type="button" class="link" id="again">Choose another PDF</button>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+
+    <footer>
+      <p id="offline" data-state="pending">Preparing for offline use…</p>
+    </footer>
+  </main>
+  <noscript>This app needs JavaScript.</noscript>
+  <script src="qpdf-args.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

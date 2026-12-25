@@ -1,0 +1,8 @@
+{
+  "name": "pdf-lock",
+  "private": true,
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "stamp": "node tools/stamp.js"
+  }
+}
